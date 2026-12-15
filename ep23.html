@@ -100,8 +100,9 @@ function viewer(src, isImg){
 }
 function setupSave(c){
   if (isAndroid && inApp) {
+    c.querySelectorAll('a.dl').forEach(a => { a.textContent = '브라우저에서 저장'; });
     const n = document.createElement('div'); n.className = 'iosnote';
-    n.innerHTML = "인스타그램 안에서는 다운로드가 막혀 있어요. <a href='" + browserUrl() + "'>브라우저로 열어 저장하기</a>를 누르면 비밀번호 없이 바로 열려요.";
+    n.innerHTML = "인스타그램 안에서는 저장이 막혀 있어요. 사진 아래 <b>'브라우저에서 저장'</b>을 누르면 삼성 인터넷·크롬에서 비밀번호 없이 바로 열려요. 거기서 '저장하기'를 한 번 더 누르면 갤러리에 저장돼요.";
     c.prepend(n);
   }
   if (isIOS) {
